@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uml:Model xmlns:xmi="http://www.omg.org/XMI" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="SistemaEcom" xmi:version="2.0">
+  <packagedElement xsi:type="uml:Class" name="Usuario">
+    <ownedAttribute name="pedido" type="#//Pedido" association="#//A_Usuario_Pedido">
+      <lowerValue xsi:type="uml:LiteralInteger" value="0"/>
+      <upperValue xsi:type="uml:LiteralUnlimitedNatural" value="-1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xsi:type="uml:Class" name="Pedido">
+    <ownedAttribute name="usuario" type="#//Usuario" association="#//A_Usuario_Pedido">
+      <lowerValue xsi:type="uml:LiteralInteger" value="1"/>
+      <upperValue xsi:type="uml:LiteralUnlimitedNatural" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xsi:type="uml:Association" name="A_Usuario_Pedido" memberEnd="#//Pedido/usuario #//Usuario/pedido"/>
+</uml:Model>

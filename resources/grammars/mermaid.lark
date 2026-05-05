@@ -1,0 +1,26 @@
+// Archivo: mermaid.lark
+start: "classDiagram" item*
+
+?item: class_def
+     | relation
+
+class_def: "class" WORD ["{" member* "}"]
+
+member: visibility? WORD WORD       -> attribute
+      | visibility? WORD "()"       -> method
+
+relation: WORD [mult] rel_type [mult] WORD [":" WORD]
+
+mult: ESCAPED_STRING
+
+?rel_type: "--|>"  -> inheritance
+         | "-->"   -> association
+         | "--"    -> association_plain
+
+visibility: "+" | "-" | "#" | "~"
+
+// DEFINICIONES EXPLÍCITAS (Sin depender de imports si fallan)
+WORD: /[a-zA-Z_][a-zA-Z0-9_]*/
+ESCAPED_STRING: /"[^"\\]*(?:\\.[^"\\]*)*"/
+WS: /[ \t\f\r\n]+/
+%ignore WS
